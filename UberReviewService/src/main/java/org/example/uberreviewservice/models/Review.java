@@ -18,26 +18,11 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Entity //name property will name the object at java layer
 @Table(name = "bookingreview") // name of the db created will be bookingreview
-@EntityListeners(AuditingEntityListener.class)
-public class Review {
-    @Id //this annotation makes the id primary key of our table
-    @GeneratedValue(strategy = GenerationType.IDENTITY) //auto increment
-    private long id;
-
+public class Review extends BaseModel{
     @Column(nullable = false) // this can't be null;
     private String content;
 
     @Column(nullable = false)
     private double rating;
 
-    @Column(nullable = false)
-//    @CreationTimestamp //used in hibernate(easier )
-    @CreatedDate
-    private LocalDateTime CreatedAt;
-
-//    @UpdateTimestam  //used in hibernate
-
-    @LastModifiedDate
-    @Column(nullable = false)
-    private LocalDateTime UpdatedAt;
 }
