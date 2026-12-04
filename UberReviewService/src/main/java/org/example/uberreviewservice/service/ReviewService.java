@@ -1,28 +1,34 @@
 package org.example.uberreviewservice.service;
 
+import org.example.uberreviewservice.models.Booking;
 import org.example.uberreviewservice.models.Review;
+import org.example.uberreviewservice.repository.BookingRepository;
 import org.example.uberreviewservice.repository.ReviewRepository;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class ReviewService implements CommandLineRunner {
 
-    private ReviewRepository reviewrepository;
+    private ReviewRepository review_repository;
+    private BookingRepository booking_repository;
+
     //dependency injection
-    public ReviewService(ReviewRepository reviewrepository){
-        this.reviewrepository=reviewrepository;
+    public ReviewService(ReviewRepository reviewrepository , BookingRepository booking_repository){
+        this.review_repository=reviewrepository;
+        this.booking_repository=booking_repository;
     }
 
-    public void run(String... args) throws Exception {
-        System.out.println("***************");
-        Review r = Review.builder().content("ride was good").rating(5.0).build();
-        reviewrepository.save(r); //imnplemented by jparepository (as reviewrepository is extending it )
-        List<Review> reviews= reviewrepository.findAll();
-        for(Review review:reviews){
-            System.out.println(review.getContent());
-        }
+    public void run(String @NonNull ... args) throws Exception {
+        Review r= Review.builder()
+                .rating(4.0)
+                .content("ride was better")
+                .build();
+        Booking b= Booking.builder()
+                .review(r)
+                .build();
+
+        booking_repository.save(b);
     }
 }
