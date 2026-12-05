@@ -30,5 +30,6 @@ public class ReviewService implements CommandLineRunner {
                 .build();
 
         booking_repository.save(b);
+
     }
 }

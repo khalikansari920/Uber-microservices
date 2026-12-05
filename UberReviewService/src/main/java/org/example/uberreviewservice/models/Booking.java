@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-    public class Booking extends BaseModel {
+public class Booking extends BaseModel {
 
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE} ) // 1:1 mapping between booking_review table and booking table;
     private Review review;
@@ -27,5 +27,10 @@ import java.time.LocalDateTime;
 
     private long totalDistance;
 
+    @ManyToOne
+    private Driver driver;
+
+    @ManyToOne
+    private Passenger passenger;
 
 }

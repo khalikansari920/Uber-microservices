@@ -30,5 +30,4 @@ public abstract class BaseModel {
     @Column(nullable = false)
     protected LocalDateTime UpdatedAt;
 
-
 }
