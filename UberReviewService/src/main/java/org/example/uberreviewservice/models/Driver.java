@@ -19,8 +19,8 @@ public class Driver extends BaseModel{
     private String name;
 
     @Column(nullable = false, unique = true)
-    private long LicenseNumber;
+    private String licenseNumber;
 
     @OneToMany(mappedBy="driver")
-    private List<Booking> DriverBookings= new ArrayList<>();
+    private List<Booking> driverBookings= new ArrayList<>();
 }
