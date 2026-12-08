@@ -21,15 +21,15 @@ public class ReviewService implements CommandLineRunner {
     }
 
     public void run(String @NonNull ... args) throws Exception {
-        Review r= Review.builder()
-                .rating(4.0)
-                .content("ride was better")
-                .build();
-        Booking b= Booking.builder()
-                .review(r)
-                .build();
-
-        booking_repository.save(b);
+//        Review r= Review.builder()
+//                .rating(4.0)
+//                .content("ride was better")
+//                .build();
+//        Booking b= Booking.builder()
+//                .review(r)
+//                .build();
+//
+//        booking_repository.save(b);
 
     }
 }

@@ -25,7 +25,7 @@ public class Booking extends BaseModel {
 
     private LocalDateTime endTime;
 
-    private long totalDistance;
+    private Long totalDistance;
 
     @ManyToOne
     private Driver driver;
