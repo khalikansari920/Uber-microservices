@@ -3,7 +3,7 @@ create table booking
     created_at     datetime(6) not null,
     driver_id      bigint,
     end_time       datetime(6),
-    id             bigint      not null auto_increment,
+    id             bigint      not null auto_increment,wh
     passenger_id   bigint,
     review_id      bigint,
     start_time     datetime(6),
