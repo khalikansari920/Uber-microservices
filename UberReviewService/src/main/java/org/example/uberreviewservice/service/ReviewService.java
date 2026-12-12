@@ -1,35 +1,38 @@
 package org.example.uberreviewservice.service;
 
-import org.example.uberreviewservice.models.Booking;
+import jakarta.transaction.Transactional;
 import org.example.uberreviewservice.models.Review;
-import org.example.uberreviewservice.repository.BookingRepository;
 import org.example.uberreviewservice.repository.ReviewRepository;
-import org.jspecify.annotations.NonNull;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
-public class ReviewService implements CommandLineRunner {
+public class ReviewService {
+    ReviewRepository reviewRepository;
 
-    private ReviewRepository review_repository;
-    private BookingRepository booking_repository;
-
-    //dependency injection
-    public ReviewService(ReviewRepository reviewrepository , BookingRepository booking_repository){
-        this.review_repository=reviewrepository;
-        this.booking_repository=booking_repository;
+    ReviewService(ReviewRepository reviewRepository){
+        this.reviewRepository=reviewRepository;
     }
 
-    public void run(String @NonNull ... args) throws Exception {
-//        Review r= Review.builder()
-//                .rating(4.0)
-//                .content("ride was better")
-//                .build();
-//        Booking b= Booking.builder()
-//                .review(r)
-//                .build();
-//
-//        booking_repository.save(b);
+    @Transactional
+    public Review createReview(Review review){
+         return reviewRepository.save(Review.builder()
+                .booking(review.getBooking())
+                .content(review.getContent())
+                .rating(review.getRating())
+                .build());
+    }
 
+    @Transactional
+    public Optional<Review> returnReview(long id){
+        return reviewRepository.findById(id);
+    }
+
+    public boolean removeReview(long id){
+        Optional<Review> found= reviewRepository.findById(id);
+        if(found.isEmpty()) return false;
+        reviewRepository.delete(found.get());
+        return true;
     }
 }

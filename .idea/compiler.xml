@@ -8,19 +8,27 @@
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.48/6858f13541bab505384f07053c5a7b539bbfd3e3/lombok-1.18.48.jar" />
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot-configuration-processor/4.2.0/67a406a33e83d3b441b0bdf2e126717da092c42e/spring-boot-configuration-processor-4.2.0.jar" />
         </processorPath>
-        <module name="UbewrReviewService.main" />
+        <module name="UberReviewService.main" />
       </profile>
       <profile name="Gradle Imported" enabled="true">
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.48/6858f13541bab505384f07053c5a7b539bbfd3e3/lombok-1.18.48.jar" />
         </processorPath>
-        <module name="UbewrReviewService.test" />
+        <module name="UberReviewService.test" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="UbewrReviewService" target="25" />
+      <module name="UbewrReviewService.main" target="25" />
+      <module name="UbewrReviewService.test" target="25" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="UberReviewService" options="-parameters" />
+      <module name="UberReviewService.main" options="-parameters" />
+      <module name="UberReviewService.test" options="-parameters" />
       <module name="UbewrReviewService" options="-parameters" />
       <module name="UbewrReviewService.main" options="-parameters" />
       <module name="UbewrReviewService.test" options="-parameters" />

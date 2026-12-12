@@ -15,9 +15,6 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class Booking extends BaseModel {
 
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE} ) // 1:1 mapping between booking_review table and booking table;
-    private Review review;
-
     @Enumerated(value = EnumType.STRING) //by default its ORDINAL
     private BookingStatus bookstatus;
 

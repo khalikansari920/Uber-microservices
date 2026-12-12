@@ -9,6 +9,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.awt.print.Book;
 import java.time.LocalDateTime;
 
 @Getter
@@ -26,6 +27,12 @@ import java.time.LocalDateTime;
 //but child will not acquire properties from parent
 
 public class Review extends BaseModel{
+    //it is better to have booking id here because we need booking id to post a review
+    //every review must belong to a booking
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private Booking booking;
+
     @Column(nullable = false) // this can't be null;
     private String content;
 

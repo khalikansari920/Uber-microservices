@@ -26,6 +26,7 @@ public class Driver extends BaseModel{
 
     private String phoneNumber;
     @OneToMany(mappedBy="driver", fetch = FetchType.LAZY)
+
     @Fetch(FetchMode.SUBSELECT)
     private List<Booking> driverBookings= new ArrayList<>();
 }
