@@ -11,4 +11,6 @@ public interface PassengerRepository extends JpaRepository<Passenger,Long> {
     Optional<Passenger> findByEmail(String email);
 
     Optional<Passenger> findByPhoneNumber(String phoneNumber);
+
+    Optional<Passenger> findPassengerByEmail(String email);
 }
