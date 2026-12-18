@@ -17,10 +17,10 @@ public class Authservice {
 
     private PassengerRepository passengerRepository;
     private DriverRepository driverRepository;
-    private BCryptPasswordEncoder bCryptPasswordEncoder;
+    private PasswordEncoder bCryptPasswordEncoder;
 
     public Authservice(PassengerRepository passengerRepository, DriverRepository driverRepository,
-                       BCryptPasswordEncoder bCryptPasswordEncoder){
+                       PasswordEncoder bCryptPasswordEncoder){
         this.passengerRepository=passengerRepository;
         this.driverRepository=driverRepository;
         this.bCryptPasswordEncoder=bCryptPasswordEncoder;

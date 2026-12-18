@@ -6,16 +6,18 @@ import org.example.uberauthservice.security.AuthPassengerDetails;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 //this class ias responsible for loading the user details in from of UserDetail class for auth
 
-public class userDetailsServiceImp implements UserDetailsService {
+@Service
+public class UserDetailsServiceImp implements UserDetailsService {
 
     private PassengerRepository passengerRepository;
 
-    public userDetailsServiceImp(PassengerRepository passengerRepository){
+    public UserDetailsServiceImp(PassengerRepository passengerRepository){
         this.passengerRepository=passengerRepository;
     }
     @Override

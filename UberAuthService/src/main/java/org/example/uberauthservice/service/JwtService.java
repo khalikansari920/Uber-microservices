@@ -17,12 +17,12 @@ import java.util.function.Function;
 
 @Service
 public class JwtService implements CommandLineRunner {
-
     @Value("${jwt.expiry}")
     private int expiry;
 
     @Value("${jwt.secret}")
     private String SECRET;
+
 
     public String createJwtToken(Map<String, Object> payload, String email){
         Date now=new Date();
@@ -36,6 +36,9 @@ public class JwtService implements CommandLineRunner {
                 .compact();
     }
 
+    public String createToken(String email){
+        return createJwtToken(new HashMap<>(), email);
+    }
     private Key getSigningKey(){
         return Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
     }
