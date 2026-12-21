@@ -66,9 +66,10 @@ public class JwtService implements CommandLineRunner {
         return getExpirationDate(token).before(new Date());
     }
 
-    private String extractEmail(String token){
+    public String extractEmail(String token){
         return extractClaim(token,Claims::getSubject);
     }
+
     public boolean validateToken(String token, String email){
         String emailFetchedfromToken = extractEmail(token);
         if(emailFetchedfromToken.equals(email) && !tokenIsExpired(token)){
@@ -88,7 +89,5 @@ public class JwtService implements CommandLineRunner {
         mp.put("name" , "khalikansari");
         mp.put("phoneNumber" ,"4738439438490");
         String token=createJwtToken(mp,"khalik@email.com");
-        System.out.println("token generated is : " +token);
-        System.out.println(extractPayload(token,"phoneNumber"));
     }
 }

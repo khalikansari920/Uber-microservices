@@ -3,6 +3,7 @@ package org.example.uberauthservice.service;
 import org.example.uberauthservice.model.Passenger;
 import org.example.uberauthservice.repository.PassengerRepository;
 import org.example.uberauthservice.security.AuthPassengerDetails;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -21,7 +22,7 @@ public class UserDetailsServiceImp implements UserDetailsService {
         this.passengerRepository=passengerRepository;
     }
     @Override
-    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername (String email) throws UsernameNotFoundException {
         Optional<Passenger> found= passengerRepository.findPassengerByEmail(email);
         if(found.isPresent()){
             return new AuthPassengerDetails(found.get());

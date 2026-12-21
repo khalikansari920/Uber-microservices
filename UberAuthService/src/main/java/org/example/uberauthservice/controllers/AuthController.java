@@ -1,5 +1,6 @@
 package org.example.uberauthservice.controllers;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.example.uberauthservice.adapters.PassengerResponseDtopAdapterImp;
 import org.example.uberauthservice.dtos.AuthSigninDto;
@@ -52,7 +53,7 @@ public class AuthController {
     }
 
     @PostMapping("/signin/passenger")
-    public ResponseEntity<?> signin(@RequestBody AuthSigninDto authSigninDto, HttpServletResponse httpServletResponse){
+    public ResponseEntity<?> signin(@RequestBody AuthSigninDto authSigninDto, HttpServletResponse response){
 
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(authSigninDto.getEmail(), authSigninDto.getPassword()));
         if(authentication.isAuthenticated()){
@@ -64,11 +65,17 @@ public class AuthController {
                     .path("/")
                     .build();
 
-            httpServletResponse.setHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+            response.setHeader(HttpHeaders.SET_COOKIE, cookie.toString());
             return new ResponseEntity<>(HttpStatus.OK);
         }
         else {
             return new ResponseEntity<>("user not found ", HttpStatus.BAD_REQUEST);
         }
+    }
+
+    @PostMapping("/validate")
+    public ResponseEntity<?> validate(HttpServletRequest request){
+        System.out.println("inside validate controller");
+        return new ResponseEntity<>("success", HttpStatus.OK);
     }
 }
