@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/UberAuthService.main.iml" filepath="$PROJECT_DIR$/.idea/modules/UberAuthService.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/UberEntityService.main.iml" filepath="$PROJECT_DIR$/.idea/modules/UberEntityService.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/UberReviewService.main.iml" filepath="$PROJECT_DIR$/.idea/modules/UberReviewService.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/UberSpringProject.iml" filepath="$PROJECT_DIR$/.idea/UberSpringProject.iml" />
     </modules>

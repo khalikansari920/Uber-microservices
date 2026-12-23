@@ -1,4 +1,4 @@
-package org.example.uberauthservice.model;
+package org.example.uberentityservice.models;
 
 
 public enum BookingStatus {

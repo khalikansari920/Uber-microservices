@@ -1,9 +1,8 @@
 package org.example.uberauthservice.service;
 
-import org.example.uberauthservice.model.Passenger;
 import org.example.uberauthservice.repository.PassengerRepository;
 import org.example.uberauthservice.security.AuthPassengerDetails;
-import org.jspecify.annotations.NonNull;
+import org.example.uberentityservice.models.Passenger;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

@@ -1,6 +1,6 @@
 package org.example.uberauthservice.repository;
 
-import org.example.uberauthservice.model.Passenger;
+import org.example.uberentityservice.models.Passenger;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

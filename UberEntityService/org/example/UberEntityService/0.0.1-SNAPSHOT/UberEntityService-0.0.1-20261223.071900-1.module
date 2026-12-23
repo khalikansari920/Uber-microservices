@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.example",
+    "module": "UberEntityService",
+    "version": "0.0.1-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "UberEntityService-0.0.1-SNAPSHOT-plain.jar",
+          "url": "UberEntityService-0.0.1-SNAPSHOT-plain.jar",
+          "size": 15136,
+          "sha512": "6cb39c7cbfe79ea6fb31d55d1521dad41b563c6168bac6841bc74083f064ccbef165ba5a49a3bf1266be1d7a455f5580244985f550e8492dd744cc9c99fa269e",
+          "sha256": "a9b70f10c6c1e2d09745433c39de60bf87e8912983cc8813dc0fa2c5967e6079",
+          "sha1": "d98c85956d5413d985ecdb1f1f904b2ca3e236fe",
+          "md5": "d67b8c82d8ad6587536b795fe5731a38"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-data-jpa",
+          "version": {
+            "requires": "4.2.1"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-flyway",
+          "version": {
+            "requires": "4.2.1"
+          }
+        },
+        {
+          "group": "org.flywaydb",
+          "module": "flyway-mysql",
+          "version": {
+            "requires": "12.11.0"
+          }
+        },
+        {
+          "group": "com.mysql",
+          "module": "mysql-connector-j",
+          "version": {
+            "requires": "26.10.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "UberEntityService-0.0.1-SNAPSHOT-plain.jar",
+          "url": "UberEntityService-0.0.1-SNAPSHOT-plain.jar",
+          "size": 15136,
+          "sha512": "6cb39c7cbfe79ea6fb31d55d1521dad41b563c6168bac6841bc74083f064ccbef165ba5a49a3bf1266be1d7a455f5580244985f550e8492dd744cc9c99fa269e",
+          "sha256": "a9b70f10c6c1e2d09745433c39de60bf87e8912983cc8813dc0fa2c5967e6079",
+          "sha1": "d98c85956d5413d985ecdb1f1f904b2ca3e236fe",
+          "md5": "d67b8c82d8ad6587536b795fe5731a38"
+        }
+      ]
+    }
+  ]
+}

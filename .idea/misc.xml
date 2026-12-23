@@ -3,6 +3,7 @@
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="FrameworkDetectionExcludesConfiguration">
     <file type="web" url="file://$PROJECT_DIR$/UberAuthService" />
+    <file type="web" url="file://$PROJECT_DIR$/UberEntityService" />
     <file type="web" url="file://$PROJECT_DIR$/UberReviewService" />
   </component>
   <component name="ProjectRootManager" version="2" project-jdk-name="25" project-jdk-type="JavaSDK">

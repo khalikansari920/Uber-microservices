@@ -5,9 +5,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.example.uberauthservice.adapters.PassengerResponseDtopAdapterImp;
 import org.example.uberauthservice.dtos.AuthSigninDto;
 import org.example.uberauthservice.dtos.PassengerSignupRequestDto;
-import org.example.uberauthservice.model.Passenger;
 import org.example.uberauthservice.service.Authservice;
 import org.example.uberauthservice.service.JwtService;
+import org.example.uberentityservice.models.Passenger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -42,8 +42,9 @@ public class AuthController {
         this.jwtService=jwtService;
     }
 
-    @PostMapping("/signup/passengers")
+    @PostMapping("/signup/passenger")
     public ResponseEntity<?> singUp(@RequestBody PassengerSignupRequestDto request){
+        System.out.println("inside the signup");
         Passenger newPassenger= authservice.signUpPassenger(request);
         if(newPassenger==null){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)

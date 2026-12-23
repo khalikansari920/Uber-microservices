@@ -1,4 +1,4 @@
-package org.example.uberauthservice.model;
+package org.example.uberentityservice.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,7 +14,7 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Passenger extends BaseModel{
+public class Passenger extends BaseModel {
     @Column(nullable = false)
     private String name;
 

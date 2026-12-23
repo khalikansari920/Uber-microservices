@@ -1,4 +1,4 @@
-package org.example.uberauthservice.model;
+package org.example.uberentityservice.models;
 
 import jakarta.persistence.*;
 import lombok.Getter;

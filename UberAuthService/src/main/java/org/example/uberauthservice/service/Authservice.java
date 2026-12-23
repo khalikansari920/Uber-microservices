@@ -1,13 +1,10 @@
 package org.example.uberauthservice.service;
 
 import org.example.uberauthservice.dtos.PassengerSignupRequestDto;
-import org.example.uberauthservice.model.Driver;
-import org.example.uberauthservice.model.Passenger;
 import org.example.uberauthservice.repository.DriverRepository;
 import org.example.uberauthservice.repository.PassengerRepository;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.example.uberentityservice.models.Passenger;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.crypto.password4j.BcryptPassword4jPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;

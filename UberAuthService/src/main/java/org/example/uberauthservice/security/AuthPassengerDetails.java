@@ -1,6 +1,6 @@
 package org.example.uberauthservice.security;
 
-import org.example.uberauthservice.model.Passenger;
+import org.example.uberentityservice.models.Passenger;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
