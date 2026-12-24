@@ -1,9 +1,6 @@
 package org.example.uberentityservice.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -14,10 +11,15 @@ import java.time.LocalDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+
+//to add indexes
+//@Table(indexes = {
+//        @Index(columnList = "driver_id")
+//})
 public class Booking extends BaseModel {
 
     @Enumerated(value = EnumType.STRING) //by default its ORDINAL
-    private BookingStatus bookstatus;
+    private BookingStatus bookStatus;
 
     private LocalDateTime startTime;
 
@@ -30,5 +32,11 @@ public class Booking extends BaseModel {
 
     @ManyToOne
     private Passenger passenger;
+
+    @OneToOne
+    private ExactLocation startLocation;
+
+    @OneToOne
+    private ExactLocation endLocation;
 
 }
